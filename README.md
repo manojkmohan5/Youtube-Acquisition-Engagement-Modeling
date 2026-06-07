@@ -1,4 +1,5 @@
-# YouTube Acquisition Engagement Modelingagement Modeling
+# Youtube Acquisition Engagement Modeling
+
 
 ## Project Overview
 

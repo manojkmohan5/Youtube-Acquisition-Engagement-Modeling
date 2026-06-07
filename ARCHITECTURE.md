@@ -2,8 +2,6 @@
 
 This document explains how the YouTube Video Analytics project is structured and how data moves through the analysis pipeline.
 
-PDF version: [ARCHITECTURE.pdf](ARCHITECTURE.pdf)
-
 ## High-Level Architecture
 
 The project is a data-analysis and reporting workflow built around one main dataset and one main R Markdown analysis file.
