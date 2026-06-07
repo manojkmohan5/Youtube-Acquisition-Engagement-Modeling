@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="Codex + R Markdown style template" />
+<meta name="author" content="Aditya Dilip, Suruthe Jayachandran, Dhanush Manjunath, Manojkumar Mohankumar" />
+<meta name="date" content="2026-06-07" />
+<title>YouTube Acquisition Engagement Modeling
+<style>
+:root {
+  --ink: #24313f;
+  --muted: #667085;
+  --line: #d9e2ec;
+  --panel: #f7f9fc;
+  --accent: #c0392b;
+  --blue: #1a6fad;
+  --green: #177245;
+  --gold: #a06100;
+  --code-bg: #f4f6f8;
+  --toc-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.58;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.main-container {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: 34px;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+#TOC {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  max-height: calc(100vh - 44px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--toc-bg);
+  padding: 14px 12px;
+}
+
+#TOC .toc-title {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#TOC li {
+  margin: 0;
+}
+
+#TOC a {
+  display: block;
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: #344054;
+  font-size: 14px;
+}
+
+#TOC a:hover {
+  background: #eef4fb;
+  text-decoration: none;
+}
+
+#TOC .level-2 a {
+  padding-left: 18px;
+  color: #475467;
+  font-size: 13px;
+}
+
+.toc-content {
+  min-width: 0;
+  padding-right: 10px;
+}
+
+#header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+}
+
+.title {
+  margin: 0 0 8px;
+  color: #17212b;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.12;
+}
+
+.author,
+.date {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+h1, h2, h3 {
+  color: #17212b;
+  line-height: 1.22;
+}
+
+h1 {
+  margin-top: 46px;
+  font-size: 30px;
+}
+
+h2 {
+  margin-top: 34px;
+  font-size: 24px;
+}
+
+h3 {
+  margin-top: 24px;
+  font-size: 19px;
+}
+
+p {
+  margin: 12px 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 36px 0;
+}
+
+.lead {
+  color: #344054;
+  font-size: 18px;
+}
+
+.callout {
+  border-left: 4px solid var(--blue);
+  background: #f3f8fd;
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+
+.callout.warning {
+  border-left-color: var(--gold);
+  background: #fff8eb;
+}
+
+.callout strong {
+  color: #17212b;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 14px;
+}
+
+.metric .label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.metric .value {
+  margin-top: 4px;
+  color: #17212b;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.metric .note {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  margin: 16px 0 24px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+caption {
+  caption-side: top;
+  margin-bottom: 8px;
+  color: #344054;
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+th {
+  background: #eef2f6;
+  color: #17212b;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+code {
+  border-radius: 4px;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  color: #344054;
+  font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.92em;
+}
+
+pre {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+  padding: 14px 16px;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: #202936;
+  font-size: 13px;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #ffffff;
+  color: #344054;
+  font-size: 13px;
+}
+
+.figure-panel {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  margin: 16px 0 24px;
+  padding: 16px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 170px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #edf1f5;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 26px;
+}
+
+.chart-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.chart-card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.chart-card p {
+  margin: 0 0 12px;
+}
+
+.svg-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.axis-label {
+  fill: #667085;
+  font-size: 11px;
+}
+
+.chart-label {
+  fill: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart-note {
+  fill: #667085;
+  font-size: 11px;
+}
+
+.code-card {
+  border: 1px solid #c9d8e8;
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+  background: #f5f9fd;
+  margin: 16px 0 24px;
+  padding: 14px 16px;
+}
+
+.code-card h3 {
+  margin-top: 0;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .main-container {
+    display: block;
+    width: min(100% - 28px, 760px);
+  }
+
+  #TOC {
+    position: relative;
+    top: auto;
+    max-height: none;
+    margin-bottom: 24px;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viz-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="main-container">
+  <nav id="TOC" aria-label="Table of contents">
+    <p class="toc-title">Table of contents</p>
+    <ul>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#dataset-overview">Dataset Overview</a></li>
+      <li class="level-2"><a href="#data-preprocessing">Data Preprocessing</a></li>
+      <li><a href="#feature-engineering">Feature Engineering</a></li>
+      <li><a href="#multicollinearity-diagnostics">Multicollinearity Diagnostics</a></li>
+      <li><a href="#methodology">Methodology</a></li>
+      <li><a href="#visualization-analysis">Visualization &amp; Analysis</a></li>
+      <li class="level-2"><a href="#visualization-code">Visualization R Code</a></li>
+      <li class="level-2"><a href="#rq1">RQ1: Discovery-Engagement Gap</a></li>
+      <li class="level-2"><a href="#rq2">RQ2: Retention as the Bridge</a></li>
+      <li class="level-2"><a href="#rq3">RQ3: Drivers of Volume</a></li>
+      <li class="level-2"><a href="#rq4">RQ4: Active Engagement Synergy</a></li>
+      <li><a href="#model-comparison">Alternative Model Comparison</a></li>
+      <li><a href="#insights-gained">Insights Gained</a></li>
+      <li><a href="#future-directions">Future Directions</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ul>
+  </nav>
+
+  <main class="toc-content">
+    <div id="header">
+      <h1 class="title toc-ignore">IS 517 Final Project Report: YouTube Video Analytics</h1>
+      <h4 class="author">Aditya Dilip, Suruthe Jayachandran, Dhanush Manjunath, Manojkumar Mohankumar</h4>
+      <h4 class="date">Updated HTML build: 2026-06-07</h4>
+    </div>
+
+    <section id="introduction" class="section level1">
+      <h1>Introduction</h1>
+      <p class="lead">This page rebuilds the final R Markdown analysis in the visual style of the supplied <code>ytweb.html</code> template: a Pandoc-style report, a left table of contents, readable model tables, and compact code references.</p>
+      <p>The project studies YouTube video performance across the viewer lifecycle: discovery, retention, engagement, watch time, and subscriber conversion. The central question is whether channel growth is explained by raw exposure alone, or whether deeper signals such as retention and active interaction provide the stronger analytical story.</p>
+
+      <h2>Research Questions</h2>
+      <ol>
+        <li><strong>RQ1: The Discovery-Engagement Gap.</strong> How do acquisition metrics such as impressions and CTR relate to active viewer engagement?</li>
+        <li><strong>RQ2: Retention as the Bridge.</strong> Does viewer retention identify a stronger relationship with subscriber acquisition than initial click-through rate?</li>
+        <li><strong>RQ3: Primary Drivers of Volume.</strong> To what extent do exposure, engagement, and duration explain total watch time?</li>
+        <li><strong>RQ4: Active Engagement Synergy.</strong> Do active engagement behaviors explain subscriber growth beyond watch time alone?</li>
+      </ol>
+    </section>
+
+    <section id="dataset-overview" class="section level1">
+      <h1>Dataset Overview</h1>
+      <p>The analysis uses <code>YouTube_Video.csv</code>, a video-level YouTube Studio style analytics dataset. Each row captures one video and includes discovery, retention, engagement, watch time, subscriber conversion, traffic source, and content category variables.</p>
+
+      <div class="metric-grid">
+        <div class="metric"><div class="label">Rows</div><div class="value">29,999</div><div class="note">Video records</div></div>
+        <div class="metric"><div class="label">Columns</div><div class="value">14</div><div class="note">Raw fields before engineering</div></div>
+        <div class="metric"><div class="label">Upload Window</div><div class="value">365d</div><div class="note">2024-11-19 to 2025-11-19</div></div>
+        <div class="metric"><div class="label">Median Watch Time</div><div class="value">143,632h</div><div class="note">Per video</div></div>
+      </div>
+
+      <table>
+        <caption>Table 1: Current Dataset Summary</caption>
+        <thead>
+          <tr><th>Variable</th><th>Mean</th><th>Median</th><th>Min</th><th>Max</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Video duration (min)</td><td>30.48</td><td>30.21</td><td>1.00</td><td>60.00</td></tr>
+          <tr><td>Average view duration (sec)</td><td>918.48</td><td>696.00</td><td>5.00</td><td>3,571.00</td></tr>
+          <tr><td>Average view percentage</td><td>50.24</td><td>50.17</td><td>0.15</td><td>100.00</td></tr>
+          <tr><td>Subscribers gained</td><td>352.23</td><td>354.00</td><td>0.00</td><td>700.00</td></tr>
+          <tr><td>CTR percentage</td><td>15.07</td><td>15.08</td><td>0.10</td><td>30.00</td></tr>
+          <tr><td>Impressions</td><td>1,005,524.78</td><td>1,004,931.00</td><td>106.00</td><td>1,999,924.00</td></tr>
+          <tr><td>Likes</td><td>50,031.58</td><td>50,104.00</td><td>1.00</td><td>99,989.00</td></tr>
+          <tr><td>Comments</td><td>4,010.69</td><td>4,013.00</td><td>0.00</td><td>8,000.00</td></tr>
+          <tr><td>Shares</td><td>1,503.40</td><td>1,509.00</td><td>0.00</td><td>3,000.00</td></tr>
+          <tr><td>Total watch time (hours)</td><td>256,402.18</td><td>143,632.38</td><td>5.33</td><td>1,895,753.57</td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure-panel">
+        <h3>Distribution Check</h3>
+        <p class="small">Traffic source and content category are approximately balanced in the provided dataset.</p>
+        <div class="bar-row"><span>Channel Page</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span>3,792</span></div>
+        <div class="bar-row"><span>Browse</span><div class="bar-track"><div class="bar" style="width:99.6%"></div></div><span>3,786</span></div>
+        <div class="bar-row"><span>Shorts Feed</span><div class="bar-track"><div class="bar" style="width:99.0%"></div></div><span>3,758</span></div>
+        <div class="bar-row"><span>Sports</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span>3,380</span></div>
+        <div class="bar-row"><span>Tech</span><div class="bar-track"><div class="bar" style="width:99.5%"></div></div><span>3,368</span></div>
+        <div class="bar-row"><span>Education</span><div class="bar-track"><div class="bar" style="width:99.3%"></div></div><span>3,358</span></div>
+      </div>
+
+      <section id="data-preprocessing" class="section level2">
+        <h2>Data Preprocessing</h2>
+        <p>The final Rmd applies two transformations for different reasons. Log-10 transformations stabilize right-skewed volume variables, while z-score standardization puts predictors on a common scale for coefficient comparison.</p>
+        <table>
+          <caption>Table 2: Variable Operationalization</caption>
+          <thead><tr><th>Variable</th><th>Transformation</th><th>Analytical Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>impressions</code></td><td>Log-10; z-score where needed</td><td>Discovery volume</td></tr>
+            <tr><td><code>ctr_percentage</code></td><td>Z-score only</td><td>Initial attraction</td></tr>
+            <tr><td><code>avg_view_percentage</code></td><td>Z-score only</td><td>Retention/content depth</td></tr>
+            <tr><td><code>weighted_engagement</code></td><td>Composite; log-10; z-score where needed</td><td>Active interaction intensity</td></tr>
+            <tr><td><code>total_watch_time_hours</code></td><td>Log-10; z-score where needed</td><td>Volume outcome</td></tr>
+            <tr><td><code>subscribers_gained</code></td><td>Log-10; z-score where needed</td><td>Conversion outcome</td></tr>
+          </tbody>
+        </table>
+
+        <pre><code class="language-r">data <- read.csv("YouTube_Video.csv")
+data$traffic_source   <- factor(data$traffic_source)
+data$content_category <- factor(data$content_category)
+
+data <- data %>%
+  mutate(
+    weighted_engagement = (1 * likes) + (3 * comments) + (4 * shares),
+    log_impressions     = log10(impressions + 1),
+    log_watch_time      = log10(total_watch_time_hours + 1),
+    log_subscribers     = log10(subscribers_gained + 1),
+    log_weighted_eng    = log10(weighted_engagement + 1)
+  )</code></pre>
+      </section>
+    </section>
+
+    <section id="feature-engineering" class="section level1">
+      <h1>Feature Engineering</h1>
+      <p>The updated Rmd compares three engagement schemes: simple equal weighting, the final 1:3:4 weighted score, and an alternative 2:4:5 score. The 1:3:4 score is retained because it is interpretable: likes are low-effort approval, comments require more active effort, and shares carry the strongest endorsement signal.</p>
+
+      <table>
+        <caption>Table 3: Engagement Weighting Design</caption>
+        <thead><tr><th>Action</th><th>Effort Level</th><th>Intent Signal</th><th>Final Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Like</td><td>Minimal</td><td>Passive approval</td><td>1</td></tr>
+          <tr><td>Comment</td><td>Moderate</td><td>Active response/deeper interest</td><td>3</td></tr>
+          <tr><td>Share</td><td>Highest</td><td>Recommendation beyond the original audience</td><td>4</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>Dataset note:</strong> In the current CSV, likes, comments, and shares are not highly correlated: likes-comments r = 0.004, likes-shares r = -0.011, comments-shares r = -0.000. That means the weighted score is best defended here as a construct-validity feature, not as a necessary multicollinearity fix for this specific CSV.
+      </div>
+
+      <table>
+        <caption>Table 4: Engagement Scheme Comparison for Watch Time</caption>
+        <thead><tr><th>Scheme</th><th>Train R2</th><th>Adjusted R2</th><th>Test RMSE</th><th>Test MAE</th><th>Test R2</th></tr></thead>
+        <tbody>
+          <tr><td>A: Simple (1:1:1)</td><td>0.3805</td><td>0.3804</td><td>0.5496</td><td>0.4370</td><td>0.4040</td></tr>
+          <tr><td>B: Weighted (1:3:4)</td><td>0.3805</td><td>0.3804</td><td>0.5497</td><td>0.4370</td><td>0.4040</td></tr>
+          <tr><td>C: Alt Weighted (2:4:5)</td><td>0.3805</td><td>0.3804</td><td>0.5496</td><td>0.4370</td><td>0.4040</td></tr>
+          <tr><td>D: Individual signals</td><td>0.3805</td><td>0.3804</td><td>0.5496</td><td>0.4370</td><td>0.4040</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="multicollinearity-diagnostics" class="section level1">
+      <h1>Multicollinearity Diagnostics</h1>
+      <p>The report workflow checks correlation matrices and VIF before interpreting regression coefficients. For the current CSV, the largest substantive relationships appear between watch time and impressions, and between watch time and average view percentage.</p>
+
+      <table>
+        <caption>Table 5: Selected Pearson Correlations from Current CSV</caption>
+        <thead><tr><th>Pair</th><th>Correlation</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td><code>log_watch_time</code> vs <code>log_impressions</code></td><td>0.621</td><td>Exposure is strongly associated with watch-time volume.</td></tr>
+          <tr><td><code>log_watch_time</code> vs <code>avg_view_percentage</code></td><td>0.520</td><td>Retention is also a major watch-time driver.</td></tr>
+          <tr><td><code>log_subscribers</code> vs <code>log_watch_time</code></td><td>-0.004</td><td>Subscriber conversion is weakly related to watch time in this dataset.</td></tr>
+          <tr><td><code>log_weighted_eng</code> vs <code>log_watch_time</code></td><td>-0.007</td><td>Weighted engagement does not explain watch time here.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="methodology" class="section level1">
+      <h1>Methodology</h1>
+      <p>The Rmd uses an 80/20 train-test split, train-only standardization, OLS models for interpretable inference, and a Random Forest robustness check for nonlinear prediction.</p>
+      <div class="pill-row">
+        <span class="pill">80/20 holdout split</span>
+        <span class="pill">Train-only scaling</span>
+        <span class="pill">Log-10 volume transforms</span>
+        <span class="pill">OLS for inference</span>
+        <span class="pill">Random Forest benchmark</span>
+      </div>
+      <pre><code class="language-r">set.seed(123)
+train_idx  <- sample(seq_len(nrow(data)), size = 0.8 * nrow(data))
+train_data <- data[ train_idx, ]
+test_data  <- data[-train_idx, ]
+
+scale_from_train <- function(x, col) {
+  (x - mean(train_data[[col]], na.rm = TRUE)) /
+    sd(train_data[[col]], na.rm = TRUE)
+}</code></pre>
+    </section>
+
+    <section id="visualization-analysis" class="section level1">
+      <h1>Visualization &amp; Analysis</h1>
+
+      <section id="visualization-code" class="section level2">
+        <h2>Visualization R Code</h2>
+        <div class="code-card">
+          <h3>Added visualization script</h3>
+          <p>The new file <code>youtube-analytics-visualizations.R</code> creates a <code>visualizations/</code> folder and saves polished ggplot outputs for dataset composition, RQ1-RQ3 relationships, and model comparison.</p>
+          <pre><code class="language-r"># Run from the project folder:
+source("youtube-analytics-visualizations.R")
+
+# Output examples:
+# visualizations/01_traffic_source_distribution.png
+# visualizations/03_rq1_discovery_vs_engagement.png
+# visualizations/05_rq3_watch_time_coefficients.png
+# visualizations/07_model_comparison_rmse.png</code></pre>
+        </div>
+      </section>
+
+      <div class="viz-grid">
+        <div class="chart-card">
+          <h3>Viewer Funnel Snapshot</h3>
+          <p class="small">Median/mean values from the current CSV, scaled for fast reading.</p>
+          <svg class="svg-chart" viewBox="0 0 520 230" role="img" aria-label="YouTube metric funnel">
+            <rect x="10" y="18" width="500" height="38" rx="5" fill="#e8f2fb"></rect>
+            <rect x="10" y="18" width="500" height="38" rx="5" fill="#1a6fad" opacity="0.88"></rect>
+            <text x="24" y="42" class="chart-label" fill="#fff">Impressions</text>
+            <text x="420" y="42" class="chart-label" fill="#fff">1,004,931 median</text>
+
+            <rect x="52" y="72" width="416" height="38" rx="5" fill="#eaf6ef"></rect>
+            <rect x="52" y="72" width="416" height="38" rx="5" fill="#177245" opacity="0.86"></rect>
+            <text x="66" y="96" class="chart-label" fill="#fff">Avg view %</text>
+            <text x="370" y="96" class="chart-label" fill="#fff">50.17%</text>
+
+            <rect x="94" y="126" width="332" height="38" rx="5" fill="#fff0d9"></rect>
+            <rect x="94" y="126" width="284" height="38" rx="5" fill="#a06100" opacity="0.82"></rect>
+            <text x="108" y="150" class="chart-label" fill="#fff">Watch time</text>
+            <text x="282" y="150" class="chart-label" fill="#fff">143,632h median</text>
+
+            <rect x="136" y="180" width="248" height="38" rx="5" fill="#f8e8e6"></rect>
+            <rect x="136" y="180" width="154" height="38" rx="5" fill="#c0392b" opacity="0.82"></rect>
+            <text x="150" y="204" class="chart-label" fill="#fff">Subscribers</text>
+            <text x="236" y="204" class="chart-label" fill="#fff">354 median</text>
+          </svg>
+        </div>
+
+        <div class="chart-card">
+          <h3>Key Correlations</h3>
+          <p class="small">Watch time has the clearest measurable relationships.</p>
+          <svg class="svg-chart" viewBox="0 0 520 230" role="img" aria-label="Correlation bars">
+            <line x1="176" y1="20" x2="176" y2="208" stroke="#d9e2ec"></line>
+            <text x="166" y="224" class="axis-label">0</text>
+
+            <text x="18" y="44" class="chart-label">Watch vs impressions</text>
+            <rect x="176" y="28" width="282" height="20" rx="4" fill="#1a6fad"></rect>
+            <text x="466" y="44" class="chart-label">0.621</text>
+
+            <text x="18" y="88" class="chart-label">Watch vs retention</text>
+            <rect x="176" y="72" width="236" height="20" rx="4" fill="#177245"></rect>
+            <text x="420" y="88" class="chart-label">0.520</text>
+
+            <text x="18" y="132" class="chart-label">Subs vs watch</text>
+            <rect x="172" y="116" width="4" height="20" rx="2" fill="#c0392b"></rect>
+            <text x="188" y="132" class="chart-label">-0.004</text>
+
+            <text x="18" y="176" class="chart-label">Engagement vs watch</text>
+            <rect x="169" y="160" width="7" height="20" rx="2" fill="#c0392b"></rect>
+            <text x="188" y="176" class="chart-label">-0.007</text>
+          </svg>
+        </div>
+      </div>
+
+      <section id="rq1" class="section level2">
+        <h2>RQ1: The Discovery-Engagement Gap</h2>
+        <p>Model: <code>log_weighted_eng ~ log_impressions + ctr_percentage</code>.</p>
+        <div class="figure-panel">
+          <h3>Figure 1: Discovery vs Engagement</h3>
+          <svg class="svg-chart" viewBox="0 0 700 290" role="img" aria-label="Discovery vs engagement schematic scatter plot">
+            <rect x="55" y="24" width="610" height="218" fill="#fbfcfd" stroke="#d9e2ec"></rect>
+            <line x1="55" y1="242" x2="665" y2="242" stroke="#344054"></line>
+            <line x1="55" y1="24" x2="55" y2="242" stroke="#344054"></line>
+            <text x="285" y="278" class="axis-label">Log10(Impressions)</text>
+            <text x="-175" y="20" class="axis-label" transform="rotate(-90)">Log10(Weighted engagement)</text>
+            <g fill="#1a6fad" opacity="0.34">
+              <circle cx="82" cy="150" r="4"></circle><circle cx="108" cy="108" r="4"></circle><circle cx="136" cy="172" r="4"></circle>
+              <circle cx="168" cy="124" r="4"></circle><circle cx="201" cy="188" r="4"></circle><circle cx="236" cy="86" r="4"></circle>
+              <circle cx="268" cy="146" r="4"></circle><circle cx="304" cy="116" r="4"></circle><circle cx="338" cy="184" r="4"></circle>
+              <circle cx="374" cy="132" r="4"></circle><circle cx="412" cy="98" r="4"></circle><circle cx="446" cy="166" r="4"></circle>
+              <circle cx="486" cy="121" r="4"></circle><circle cx="524" cy="194" r="4"></circle><circle cx="558" cy="92" r="4"></circle>
+              <circle cx="606" cy="152" r="4"></circle><circle cx="640" cy="134" r="4"></circle>
+            </g>
+            <line x1="68" y1="136" x2="650" y2="135" stroke="#c0392b" stroke-width="4"></line>
+            <text x="452" y="56" class="chart-label">Near-flat fitted relationship</text>
+            <text x="452" y="76" class="chart-note">p = 0.8448 for log impressions</text>
+          </svg>
+        </div>
+        <table>
+          <caption>Table 6: RQ1 OLS Coefficients</caption>
+          <thead><tr><th>Term</th><th>Estimate</th><th>Std Error</th><th>p-value</th><th>95% CI Low</th><th>95% CI High</th></tr></thead>
+          <tbody>
+            <tr><td>Intercept</td><td>4.7815</td><td>0.0210</td><td>&lt;0.001</td><td>4.7403</td><td>4.8227</td></tr>
+            <tr><td>Log impressions</td><td>-0.0007</td><td>0.0035</td><td>0.8448</td><td>-0.0076</td><td>0.0062</td></tr>
+            <tr><td>CTR percentage</td><td>0.0001</td><td>0.0002</td><td>0.6345</td><td>-0.0003</td><td>0.0004</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Finding:</strong> Discovery variables do not explain active engagement in the current dataset. This supports the strategic takeaway that reach alone is not a reliable proxy for meaningful interaction.</p>
+      </section>
+
+      <section id="rq2" class="section level2">
+        <h2>RQ2: Retention as the Bridge</h2>
+        <p>Model: <code>log_sub_scaled ~ ctr_scaled + view_pct_scaled</code>.</p>
+        <div class="viz-grid">
+          <div class="chart-card">
+            <h3>CTR Effect</h3>
+            <svg class="svg-chart" viewBox="0 0 380 190" role="img" aria-label="CTR effect bar">
+              <line x1="190" y1="34" x2="190" y2="150" stroke="#d9e2ec" stroke-width="2"></line>
+              <rect x="174" y="74" width="16" height="34" rx="4" fill="#c0392b"></rect>
+              <text x="142" y="128" class="chart-label">-0.0021</text>
+              <text x="78" y="168" class="axis-label">standardized beta, p = 0.7487</text>
+            </svg>
+          </div>
+          <div class="chart-card">
+            <h3>Retention Effect</h3>
+            <svg class="svg-chart" viewBox="0 0 380 190" role="img" aria-label="Retention effect bar">
+              <line x1="190" y1="34" x2="190" y2="150" stroke="#d9e2ec" stroke-width="2"></line>
+              <rect x="186" y="82" width="4" height="20" rx="2" fill="#1a6fad"></rect>
+              <text x="142" y="128" class="chart-label">-0.0006</text>
+              <text x="78" y="168" class="axis-label">standardized beta, p = 0.9207</text>
+            </svg>
+          </div>
+        </div>
+        <table>
+          <caption>Table 7: RQ2 Standardized OLS Coefficients</caption>
+          <thead><tr><th>Term</th><th>Estimate</th><th>Std Error</th><th>p-value</th><th>95% CI Low</th><th>95% CI High</th></tr></thead>
+          <tbody>
+            <tr><td>Intercept</td><td>0.0000</td><td>0.0065</td><td>1.0000</td><td>-0.0127</td><td>0.0127</td></tr>
+            <tr><td>CTR scaled</td><td>-0.0021</td><td>0.0065</td><td>0.7487</td><td>-0.0147</td><td>0.0106</td></tr>
+            <tr><td>Retention scaled</td><td>-0.0006</td><td>0.0065</td><td>0.9207</td><td>-0.0133</td><td>0.0120</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Finding:</strong> Neither CTR nor retention significantly predicts subscriber growth in this CSV. The conceptual argument from the report remains useful, but the current data does not provide statistical support for the subscriber conversion claim.</p>
+      </section>
+
+      <section id="rq3" class="section level2">
+        <h2>RQ3: Primary Drivers of Volume</h2>
+        <p>Model: <code>log_watch_scaled ~ log_imp_scaled + weighted_eng_scaled + duration_scaled</code>.</p>
+        <div class="figure-panel">
+          <h3>Figure 2: Standardized Watch-Time Drivers</h3>
+          <svg class="svg-chart" viewBox="0 0 700 255" role="img" aria-label="RQ3 standardized coefficient bars">
+            <line x1="245" y1="28" x2="245" y2="206" stroke="#d9e2ec" stroke-width="2"></line>
+            <text x="36" y="61" class="chart-label">Log impressions</text>
+            <rect x="245" y="42" width="312" height="24" rx="5" fill="#177245"></rect>
+            <text x="570" y="60" class="chart-label">0.6223</text>
+
+            <text x="36" y="119" class="chart-label">Video duration</text>
+            <rect x="245" y="100" width="241" height="24" rx="5" fill="#1a6fad"></rect>
+            <text x="500" y="118" class="chart-label">0.4815</text>
+
+            <text x="36" y="177" class="chart-label">Weighted engagement</text>
+            <rect x="242" y="158" width="3" height="24" rx="2" fill="#c0392b"></rect>
+            <text x="258" y="176" class="chart-label">-0.0045</text>
+            <text x="36" y="225" class="chart-note">Green/blue bars are statistically significant at p &lt; 0.05; weighted engagement is not significant here.</text>
+          </svg>
+        </div>
+        <table>
+          <caption>Table 8: RQ3 Watch-Time Model</caption>
+          <thead><tr><th>Term</th><th>Estimate</th><th>Std Error</th><th>p-value</th><th>95% CI Low</th><th>95% CI High</th></tr></thead>
+          <tbody>
+            <tr><td>Intercept</td><td>0.0000</td><td>0.0040</td><td>1.0000</td><td>-0.0079</td><td>0.0079</td></tr>
+            <tr><td>Log impressions scaled</td><td>0.6223</td><td>0.0040</td><td>&lt;0.001</td><td>0.6144</td><td>0.6301</td></tr>
+            <tr><td>Weighted engagement scaled</td><td>-0.0045</td><td>0.0040</td><td>0.2610</td><td>-0.0124</td><td>0.0034</td></tr>
+            <tr><td>Duration scaled</td><td>0.4815</td><td>0.0040</td><td>&lt;0.001</td><td>0.4736</td><td>0.4894</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Model performance:</strong> Train R2 = 0.6123; holdout RMSE = 0.6421; holdout R2 = 0.6149. Impressions and video duration are the dominant watch-time drivers.</p>
+      </section>
+
+      <section id="rq4" class="section level2">
+        <h2>RQ4: Active Engagement Synergy</h2>
+        <p>Model: <code>log_subscribers ~ log_watch_time + log_weighted_eng</code>.</p>
+        <div class="figure-panel">
+          <h3>Figure 3: Subscriber Model Generalization</h3>
+          <svg class="svg-chart" viewBox="0 0 700 250" role="img" aria-label="Subscriber model performance">
+            <text x="44" y="46" class="chart-label">Train R2</text>
+            <rect x="150" y="28" width="2" height="26" rx="2" fill="#1a6fad"></rect>
+            <text x="166" y="46" class="chart-label">0.0001</text>
+
+            <text x="44" y="94" class="chart-label">Holdout R2</text>
+            <rect x="150" y="76" width="4" height="26" rx="2" fill="#177245"></rect>
+            <text x="166" y="94" class="chart-label">0.0004</text>
+
+            <text x="44" y="142" class="chart-label">OLS RMSE</text>
+            <rect x="150" y="124" width="282" height="26" rx="5" fill="#1a6fad"></rect>
+            <text x="448" y="142" class="chart-label">0.4233</text>
+
+            <text x="44" y="190" class="chart-label">RF RMSE</text>
+            <rect x="150" y="172" width="284" height="26" rx="5" fill="#177245"></rect>
+            <text x="448" y="190" class="chart-label">0.4251</text>
+            <text x="44" y="225" class="chart-note">R2 is close to zero for subscriber growth, even with a nonlinear benchmark.</text>
+          </svg>
+        </div>
+        <table>
+          <caption>Table 9: RQ4 Subscriber Growth Model</caption>
+          <thead><tr><th>Term</th><th>Estimate</th><th>Std Error</th><th>p-value</th><th>95% CI Low</th><th>95% CI High</th></tr></thead>
+          <tbody>
+            <tr><td>Intercept</td><td>2.5037</td><td>0.0594</td><td>&lt;0.001</td><td>2.3873</td><td>2.6202</td></tr>
+            <tr><td>Log watch time</td><td>-0.0008</td><td>0.0040</td><td>0.8375</td><td>-0.0087</td><td>0.0070</td></tr>
+            <tr><td>Log weighted engagement</td><td>-0.0173</td><td>0.0116</td><td>0.1380</td><td>-0.0401</td><td>0.0056</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Finding:</strong> Subscriber growth generalizes poorly from watch time and weighted engagement in this dataset. Holdout R2 is approximately 0.0004, which points to either missing predictors or a dataset design where subscriber gains are not generated by the available engagement variables.</p>
+      </section>
+    </section>
+
+    <section id="model-comparison" class="section level1">
+      <h1>Alternative Model Comparison</h1>
+      <p>The report benchmarks OLS against Random Forest to address nonlinear social media dynamics. Using the current CSV and the same predictors for subscriber growth, neither model finds strong predictive signal.</p>
+      <table>
+        <caption>Table 10: OLS vs Random Forest on Holdout Set</caption>
+        <thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R2</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>OLS</td><td>0.4233</td><td>0.3156</td><td>0.0004</td><td>Interpretable, but no predictive subscriber signal.</td></tr>
+          <tr><td>Random Forest</td><td>0.4251</td><td>0.3165</td><td>0.0001</td><td>Nonlinear model also finds almost no generalizable signal.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure-panel">
+        <h3>Random Forest Feature Importance</h3>
+        <div class="bar-row"><span>log_watch_time</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><span>0.5018</span></div>
+        <div class="bar-row"><span>log_weighted_eng</span><div class="bar-track"><div class="bar" style="width:99.6%"></div></div><span>0.4982</span></div>
+        <p class="small">The two predictors split importance almost evenly, but predictive accuracy remains near zero.</p>
+      </div>
+    </section>
+
+    <section id="insights-gained" class="section level1">
+      <h1>Insights Gained</h1>
+      <h3>Supported by the Current Dataset</h3>
+      <ul>
+        <li><strong>Watch time is explainable.</strong> Impressions and duration explain a substantial share of watch-time variance.</li>
+        <li><strong>Discovery does not guarantee active engagement.</strong> Impressions and CTR do not significantly predict the weighted engagement score.</li>
+        <li><strong>Subscriber growth is underexplained.</strong> The available predictors do not generalize well for subscriber conversion.</li>
+      </ul>
+
+      <h3>Important Revision from the Report Narrative</h3>
+      <p>The final Rmd/report argues that individual engagement signals are highly correlated and that aggregation resolves multicollinearity. The current CSV does not show that pattern. This new HTML keeps the feature-engineering logic but updates the interpretation so it matches the dataset actually present in the project folder.</p>
+    </section>
+
+    <section id="future-directions" class="section level1">
+      <h1>Future Directions</h1>
+      <ol>
+        <li>Add early-window metrics such as first 24-hour views, first 48-hour likes, and early retention.</li>
+        <li>Run category-stratified models for Gaming, Education, News, Music, Sports, and other content groups.</li>
+        <li>Test interaction terms such as CTR x retention and impressions x traffic source.</li>
+        <li>Use boosted tree models after adding richer behavioral features.</li>
+        <li>Audit the data-generation process because several subscriber-growth relationships are near zero.</li>
+      </ol>
+    </section>
+
+    <section id="conclusion" class="section level1">
+      <h1>Conclusion</h1>
+      <p>This updated HTML keeps the structure and R Markdown feel of the supplied template while aligning the analysis with the current Rmd, report logic, and CSV values. The clearest empirical result is that watch time is strongly tied to impressions and video duration. The weaker result is subscriber conversion: neither OLS nor Random Forest finds meaningful predictive signal from watch time and weighted engagement in the current dataset.</p>
+      <p><strong>Final takeaway:</strong> for this project version, the strongest defensible story is not "engagement predicts subscribers"; it is "exposure and duration explain watch-time volume, but subscriber growth requires richer features than this dataset currently provides."</p>
+      <hr />
+      <p class="small"><strong>Source files used:</strong> <code>ytweb.html</code>, <code>manjunath-dhanush-final-code.Rmd</code>, <code>manjunath-dhanush-finalproject-report.pdf</code>, and <code>YouTube_Video.csv</code>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
